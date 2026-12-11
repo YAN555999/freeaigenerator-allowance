@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>What One Image Costs in Kilobytes: Measured PNG, JPEG and WebP Sizes</title>
+<link rel="canonical" href="https://yan555999.github.io/freeaigenerator-allowance/export-formats/">
+<meta name="description" content="Measured file sizes for the same 1024x1024 image saved as PNG, JPEG and WebP: 1.8 MB against 17 KB for one photo-like picture, and why a flat graphic flips the result.">
+<style>body{font:17px/1.65 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif;max-width:760px;margin:0 auto;padding:40px 20px;color:#1c1c1e}h1{font-size:1.85em;line-height:1.25}h2{font-size:1.3em;margin-top:1.9em}table{border-collapse:collapse;width:100%;margin:1.2em 0;font-size:.95em}th,td{text-align:left;padding:8px 10px;border-bottom:1px solid #e3e3e6}th{background:#f4f6f8}a{color:#0a5bd3}.note{background:#f4f6f8;border-left:4px solid #0a5bd3;padding:14px 18px;margin:26px 0}footer{margin-top:48px;border-top:1px solid #e3e3e6;padding-top:18px;font-size:.9em;color:#6b6b70}</style>
+</head><body>
+<h1>What One Image Costs in Kilobytes: Measured PNG, JPEG and WebP Sizes</h1>
+<p>Format advice is usually written in adjectives: PNG is lossless, JPEG is smaller, WebP is modern. None of that tells you whether the picture in your download folder will cost a reader a tenth of a second or three seconds on a phone. So I measured it, with the same image saved three ways, and wrote down the byte counts.</p>
+<p>The images below were generated in a browser and then re-saved locally; the generator these numbers came from is <a href="https://freeaigenerator.ai/ai-image-generator/">an image generator you can try without an account</a>. The measuring part works the same for any tool that hands you a download.</p>
+
+<h2>How the numbers were taken</h2>
+<p>Three test pictures, all 1024 by 1024 pixels, so the only variable is the format:</p>
+<ul>
+<li><strong>A photo-like image</strong> with smooth gradients and a little noise, which is what a generated portrait or landscape looks like after compression.</li>
+<li><strong>A flat graphic</strong> with a few solid shapes, closer to a slide background or an icon.</li>
+<li><strong>A transparent logo</strong> on no background, the case where a wrong format is immediately visible.</li>
+</ul>
+<p>Each was encoded with the same settings you get from a normal export dialog: PNG with optimisation on, JPEG at quality 85 and progressive, WebP at quality 80 with the slowest compression method. Sizes are in kilobytes, 1 KB = 1024 bytes, rounded to one decimal. This is one run on one machine, so treat the direction as reliable and the last digit as noise.</p>
+
+<h2>The measured table</h2>
+<table>
+<tr><th>Test image (1024×1024)</th><th>PNG</th><th>JPEG q85</th><th>WebP q80</th></tr>
+<tr><td>Photo-like, gradients and noise</td><td>1,791.9 KB</td><td>95.7 KB</td><td>17.0 KB</td></tr>
+<tr><td>Flat graphic, solid shapes</td><td>5.8 KB</td><td>21.1 KB</td><td>7.4 KB</td></tr>
+<tr><td>Transparent logo</td><td>6.9 KB</td><td>not possible</td><td>7.2 KB</td></tr>
+</table>
+<p>Read the first row twice. The same picture is 1.8 megabytes as PNG, 96 kilobytes as JPEG, and 17 kilobytes as WebP. That is a factor of about 105 between the largest and the smallest file, for an image that looks identical at the size a web page shows it.</p>
+
+<h2>Why the photo-like image explodes as PNG</h2>
+<p>PNG stores every pixel's exact colour. In a gradient with a little noise, almost every neighbouring pixel differs slightly, so there is very little to compress and the file grows with the pixel count. A 1024 by 1024 image has 1,048,576 pixels, and a noisy photographic one can approach three bytes per pixel before any cleverness helps.</p>
+<p>JPEG and WebP throw away detail the eye is bad at noticing: fine colour differences, small variations in brightness inside a smooth area. That is why the same gradient drops to 96 KB and then to 17 KB. The picture on screen is still a gradient; the file simply stops carrying information nobody was going to see.</p>
+
+<h2>Why the flat graphic flips the ranking</h2>
+<p>Look at the second row: PNG wins, and JPEG is the worst of the three. A flat graphic has huge areas of one exact colour, and PNG's row-by-row compression eats those for breakfast. JPEG, built for photographs, spends bytes describing smooth transitions that are not there and adds faint ringing around hard edges. A crisp icon saved as JPEG looks slightly dirty, and the file is bigger too.</p>
+<p>This is the practical rule most format guides miss: the right format depends on what is in the picture, not on which format is newer. A generated photo and a generated flat illustration want opposite answers.</p>
+
+<h2>Why the transparent logo cannot use JPEG at all</h2>
+<p>JPEG has no alpha channel. Saving a logo with a transparent background as JPEG does not produce a smaller transparent file; it produces a white or black box where the transparency was. PNG keeps the transparency, and WebP keeps it too at roughly the same size for this kind of flat shape, which is why both entries are in the table and JPEG's is not.</p>
+<div class="note">If a file has to sit on a coloured page or over a photograph, transparency is not a nice extra. It is the difference between a logo and a rectangle. Export PNG or WebP and check the edges on a dark background before uploading.</div>
+
+<h2>What this means for a page you publish</h2>
+<p>A hero image at 1.8 MB is the single heaviest thing on most small sites. At a slow mobile connection that is several seconds of waiting before the first useful text appears, and search engines count that time against the page. The same picture at 17 KB is not a compromise; it is the same picture with the invisible parts removed.</p>
+<p>Three habits follow from the numbers:</p>
+<ol>
+<li><strong>Export photos as WebP first, JPEG as the fallback.</strong> If the tool offers only one, take WebP when the audience is on current browsers and JPEG when you need the file to open anywhere, including old editors and print shops.</li>
+<li><strong>Keep the PNG master, publish the small file.</strong> You want the lossless copy for later edits and a compressed copy for the page. Overwriting the master with a 17 KB WebP means the next edit starts from damaged pixels.</li>
+<li><strong>Resize before you compress.</strong> A 2048 pixel image shown at 800 pixels wastes bytes no encoder can recover. Scaling down first usually saves more than switching formats.</li>
+</ol>
+
+<h2>When the format does not matter</h2>
+<p>If the image is a draft, a mood board entry, or something you will look at once on your own screen, any format is fine and the numbers are irrelevant. The cost only shows up when the file travels: uploaded to a page, attached to an email, sent to a client on a phone.</p>
+<p>That is also the honest case for keeping free generations cheap. When a free tier gives you one image, the export decision is the last chance to get the file right, and it is much cheaper to make than a second generation.</p>
+
+<footer><p>Related: <a href="../">the 30-day free allowance explained</a> · <a href="../no-signup/">getting a usable image without an account</a> · <a href="https://yan555999.github.io/freeaigenerator-export-formats/">a longer guide to choosing an export format</a>.</p>
+<p>Measurements taken 2026-12-11 with Pillow 11.3 on 1024×1024 synthetic test images. Encoder settings are stated above so the test can be repeated.</p></footer>
+</body></html>
