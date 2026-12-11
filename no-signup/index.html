@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>How to Get a Usable AI Image Without Creating an Account</title>
+<link rel="canonical" href="https://yan555999.github.io/freeaigenerator-allowance/no-signup/">
+<meta name="description" content="A practical walkthrough for generating one good AI image in a browser without signing up: prompt structure, aspect ratio, and what to do when the first result is close but wrong.">
+<style>body{font:17px/1.65 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif;max-width:760px;margin:0 auto;padding:40px 20px;color:#1c1c1e}h1{font-size:1.9em;line-height:1.25}h2{font-size:1.3em;margin-top:1.8em}a{color:#0a5bd3}.note{background:#f4f6f8;border-left:4px solid #0a5bd3;padding:14px 18px;margin:26px 0}footer{margin-top:48px;border-top:1px solid #e3e3e6;padding-top:18px;font-size:.9em;color:#6b6b70}</style>
+</head><body>
+<h1>How to Get a Usable AI Image Without Creating an Account</h1>
+<p>Most image tools ask for an email before you see a single pixel. That is a reasonable trade for people who will use the tool every week. It is a bad trade if you only need one picture: a cover for a post, a placeholder for a slide, or a quick test of whether an idea looks as good on screen as it did in your head.</p>
+<p>This guide walks through the whole thing in the order it actually happens: deciding what to ask for, writing a prompt that survives a weak model, dealing with the first result, and knowing when to stop. The examples use a browser-based generator with a no-signup path, <a href="https://freeaigenerator.ai/ai-image-generator/">an AI image generator with no account required</a>, but the method works in any text-to-image tool.</p>
+<h2>1. Decide the frame before the subject</h2>
+<p>People usually start with the thing they want to see: a fox, a lighthouse, a coffee cup. The model starts with the frame. Aspect ratio, distance, and viewing angle decide more of the final image than the noun does, and they are the parts most likely to be wrong on the first try.</p>
+<ul><li><strong>Square:</strong> profile pictures, thumbnails, anything that will be cropped by a platform later.</li><li><strong>Wide:</strong> banners, blog headers, slide backgrounds where text sits on one side.</li><li><strong>Tall:</strong> phone wallpapers, story formats, posters.</li></ul>
+<p>If the tool offers a single free generation, pick the ratio you actually need. Regenerating later to fix the crop is the most common way to waste a free image.</p>
+<h2>2. Write the prompt in four slots</h2>
+<p>A prompt that reads well to a person is often vague to a model. A prompt that works looks more like a form filled in badly on purpose:</p>
+<ol><li><strong>Subject</strong> &mdash; one clear noun with one adjective. A ceramic teapot beats a beautiful artisanal teapot of high quality.</li><li><strong>Setting</strong> &mdash; where it sits, what is behind it, for example on a windowsill in morning light.</li><li><strong>Light</strong> &mdash; direction and hardness, such as soft side light from the left or harsh overhead sun.</li><li><strong>Constraint</strong> &mdash; the thing you do not want: no text, no people, plain background.</li></ol>
+<p>Four slots, roughly twenty to thirty-five words. Longer prompts do not add detail so much as they add negotiation: each extra clause is another thing the model can satisfy in a way you did not mean.</p>
+<h2>3. Ask for one change at a time</h2>
+<p>When the first result is close but not right, the instinct is to rewrite the whole prompt. That destroys the information you just learned. Change one slot, keep the rest identical, and you can tell which word moved the picture.</p>
+<p>Typical fixes, in the order they are worth trying:</p>
+<ul><li>Composition wrong, subject fine: change the framing words, not the noun.</li><li>Mood wrong: change the light slot. Soft side light to overcast daylight moves more than three adjectives about atmosphere.</li><li>Clutter: add a constraint. Plain background is a stronger instruction than minimalist.</li><li>Style wrong: name a medium, not a brand. Gouache illustration travels better than a model name the tool may not have.</li></ul>
+<h2>4. Edit the image you have instead of starting over</h2>
+<p>Starting from scratch is expensive when generations are limited. Image-to-image exists for this: upload the picture you already have, describe only the difference, and let the tool keep the parts that worked. Uploads are usually capped by size, so a phone photo may need a quick resize first.</p>
+<p>This is also the honest way to reuse a reference: a rough sketch, a photo of a real object, or a screenshot of a layout. The model changes what you describe and leaves the rest alone, which is far more predictable than hoping a text prompt reproduces the same composition twice.</p>
+<h2>5. Know what free actually means</h2>
+<p>Free tiers differ in a way that matters more than the model name. Some tools give a daily allowance, some give a one-time pile of credits, and some give one image per browser every thirty days with no account at all. None of these are unlimited, and any page claiming otherwise is selling something.</p>
+<div class="note">Read the limit before you write the prompt. If the free allowance is one image, spend the first attempt on the frame and the subject, not on a clever style. Style is the cheapest thing to change later and the easiest thing to get wrong now.</div>
+<p>Watermarks, resolution caps, and commercial-use rules are the other three things to check. A small image is fine for a draft and useless for print. A watermarked image is fine for testing an idea and awkward in a client deck.</p>
+<h2>6. Keep the prompt, not just the picture</h2>
+<p>Save the prompt text next to the file you keep. In a month the image will be a dead end, but the prompt is a recipe you can re-run on a better model, a different ratio, or with one word swapped. People who get consistent results are usually not better prompt poets; they keep notes.</p>
+<h2>When to stop</h2>
+<p>Stop when the image does the job it was made for. A header image needs to look right at 800 pixels wide, not at full resolution. A mood board entry needs to communicate a direction, not win an award. Chasing the perfect render on a limited free tier is how a five-minute task becomes an afternoon.</p>
+<p>If the picture is for something that will be published and seen repeatedly, then it is worth an account, credits, and a second pass. If it is for a draft, one good generation is enough, and the browser tab can close without a password ever being typed.</p>
+<footer><p>More from this site: <a href="../">the 30-day free allowance</a> · <a href="../freeaigenerator-image-checklist/">image checklist</a> · <a href="../freeaigenerator-photo-site/">photo walkthrough</a>.</p>
+<p>Written as a practical guide to no-signup text-to-image workflows. Free-tier details change; check the tool own page before relying on a number.</p></footer>
+</body></html>
